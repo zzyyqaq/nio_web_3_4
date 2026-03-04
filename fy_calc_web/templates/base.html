@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{% block title %}车身质量决策系统{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">NIO</div>
+          <div class="brand-text">
+            <div class="brand-title">车身质量决策系统</div>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a class="nav-item {% if active_nav=='ops' %}active{% endif %}" href="{{ url_for('index') }}">
+            数值操作
+          </a>
+          <a class="nav-item {% if active_nav=='ingest' %}active{% endif %}" href="{{ url_for('ingest') }}">
+            数据接入与在线预测
+          </a>
+          {% if not no_db_demo %}
+            <a class="nav-item {% if active_nav=='history' %}active{% endif %}" href="{{ url_for('history') }}">
+              数值操作 - 历史记录
+            </a>
+          {% endif %}
+          <a class="nav-item {% if active_nav=='infer' %}active{% endif %}" href="{{ url_for('infer') }}">
+            模型预测
+          </a>
+          <a class="nav-item {% if active_nav=='alarms' %}active{% endif %}" href="{{ url_for('alarms') }}">
+            预警中心
+          </a>
+        </nav>
+
+        {# “数据目录 *.csv”不面向一线工程师，全站隐藏 #}
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="topbar-left">
+            <div class="topbar-title">{% block page_title %}车身质量决策系统{% endblock %}</div>
+          </div>
+          <div class="topbar-right">
+            {% if auth_enabled and logged_in_user %}
+              <span class="pill user-pill">用户：<span class="user-badge">{{ logged_in_user }}</span></span>
+              <a class="btn secondary" href="{{ url_for('logout') }}">切换用户</a>
+            {% endif %}
+          </div>
+        </header>
+
+        <div class="content">
+          <div class="breadcrumb">{% block breadcrumb %}首页{% endblock %}</div>
+          {% block content %}{% endblock %}
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
