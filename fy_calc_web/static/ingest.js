@@ -591,8 +591,6 @@ function renderRecent(rows) {
     const fixed = [
       r.processed_at || "",
       r.file_name || "",
-      fmt(r.n_rows),
-      r.last_ts || "",
     ];
     for (const c of fixed) {
       const td = document.createElement("td");

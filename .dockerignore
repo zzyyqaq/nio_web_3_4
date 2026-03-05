@@ -8,7 +8,5 @@
 **/.mypy_cache/
 **/.ruff_cache/
 uploads/
-LSTM_5step*/
-LSTM_5step_out/
 fy_calc_web/__pycache__/
 *.ipynb

@@ -625,7 +625,6 @@ async function main() {
         fmt(r.step),
         fmt(r.ts),
         fmt(r.predicted),
-        fmt(r.true_value),
         fmt(r.label),
         baseStatusShown,
         Number.isFinite(lsl) ? fmt(lsl) : "",
